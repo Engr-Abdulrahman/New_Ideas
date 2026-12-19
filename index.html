@@ -3,9 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-<title>أفكار تطويرية</title>
-
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 550'%3E%3Crect width='1000' height='550' fill='%23060810'/%3E%3Crect x='85' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='240' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='331' y='30' width='38' height='490' fill='%23A19C96'/%3E%3Cpolygon points='369,30 500,240 631,30 660,30 660,520 631,520 631,155 500,345 369,155 369,520 340,520 340,30' fill='%23A19C96'/%3E%3Crect x='631' y='30' width='38' height='490' fill='%23A19C96'/%3E%3Crect x='722' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='877' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Cpath d='M 20 370 C 140 290, 320 245, 500 240 C 680 235, 860 290, 980 370 L 955 395 C 840 320, 680 270, 500 265 C 320 260, 160 320, 45 395 Z' fill='%23454B7E'/%3E%3C/svg%3E">
+<title>أفكار تطويرية — فندق حياة المدينة</title>
 
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -16,19 +14,14 @@
     body {
         font-family: 'IBM Plex Sans Arabic', sans-serif;
         font-weight: 500; background: #060810; direction: rtl;
-        color: #e2e8f0; line-height: 1.4;
-        min-height: 100dvh;
-        overflow: hidden;
+        color: #e2e8f0; line-height: 1.4; min-height: 100dvh; overflow: hidden;
     }
-
-    /* ================= الهيدر ================= */
     .app-header {
         position: relative; z-index: 50; background: #0a0d18;
         padding: 10px 16px; display: flex; justify-content: space-between;
-        align-items: center; gap: 10px;
+        align-items: center; gap: 10px; flex-shrink: 0;
         box-shadow: 0 2px 10px rgba(0,0,0,0.6);
         border-bottom: 1px solid rgba(212,163,115,0.15);
-        flex-shrink: 0;
     }
     .app-header::before {
         content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
@@ -37,7 +30,6 @@
     .app-header .brand { display: flex; align-items: center; gap: 10px; }
     .app-header .brand svg { width: 80px; height: auto; }
     .app-header .brand .brand-text { font-size: 16px; font-weight: 800; color: #fbbf24; }
-    .app-header .header-actions { display: flex; gap: 6px; align-items: center; }
     .header-btn {
         background: #141928; border: 1.5px solid #232a3d; color: #94a3b8;
         padding: 8px 14px; border-radius: 6px; font-family: inherit;
@@ -46,232 +38,91 @@
     }
     .header-btn:hover { border-color: #fbbf24; color: #fbbf24; }
 
-    /* ================= الحاوية الرئيسية ================= */
-    .app-shell {
-        display: flex;
-        flex-direction: column;
-        height: 100dvh;
-    }
+    .app-shell { display: flex; flex-direction: column; height: 100dvh; }
 
-    /* ================= المسرح (Swipe) ================= */
-    .stage-wrap {
-        position: relative;
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow: hidden;
-    }
-    .stage-track {
-        display: flex;
-        height: 100%;
-        transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
-        will-change: transform;
-    }
+    .stage-wrap { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+    .stage-track { display: flex; height: 100%; transition: transform 0.35s cubic-bezier(0.22,0.61,0.36,1); will-change: transform; }
     .slide {
-        flex: 0 0 100%;
-        height: 100%;
-        overflow-y: auto;
+        flex: 0 0 100%; height: 100%; overflow-y: auto;
         padding: 14px 14px 100px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-        scrollbar-width: thin;
-        scrollbar-color: #232a3d #060810;
-        -webkit-overflow-scrolling: touch;
+        display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+        scrollbar-width: thin; scrollbar-color: #232a3d #060810; -webkit-overflow-scrolling: touch;
     }
-    .slide::-webkit-scrollbar { width: 8px; }
-    .slide::-webkit-scrollbar-track { background: #060810; }
-    .slide::-webkit-scrollbar-thumb { background: #232a3d; border-radius: 4px; }
-
     .idea-card {
-        width: 100%;
-        max-width: 560px;
-        margin: auto 0;
+        width: 100%; max-width: 560px; margin: auto 0;
         background: linear-gradient(145deg, #141928, #0a0d18);
-        border: 1px solid rgba(255,255,255,0.06);
-        border-radius: 16px;
-        padding: 24px 20px 20px;
-        box-shadow: 0 6px 30px rgba(0,0,0,0.45);
-        position: relative;
-        animation: fadeIn 0.35s ease;
+        border: 1px solid rgba(255,255,255,0.06); border-radius: 16px;
+        padding: 24px 20px 20px; box-shadow: 0 6px 30px rgba(0,0,0,0.45);
+        position: relative; animation: fadeIn 0.35s ease;
     }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
     .idea-icon {
-        width: 78px; height: 78px;
-        margin: 0 auto 16px;
-        border-radius: 18px;
-        background: rgba(251,191,36,0.12);
-        border: 1.5px solid rgba(251,191,36,0.35);
-        color: #fbbf24;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 38px;
-        box-shadow: 0 4px 20px rgba(251,191,36,0.15);
+        width: 78px; height: 78px; margin: 0 auto 16px; border-radius: 18px;
+        background: rgba(251,191,36,0.12); border: 1.5px solid rgba(251,191,36,0.35);
+        color: #fbbf24; display: flex; align-items: center; justify-content: center;
+        font-size: 38px; box-shadow: 0 4px 20px rgba(251,191,36,0.15);
     }
-    .idea-title {
-        font-size: 21px; font-weight: 800; color: #e2e8f0;
-        text-align: center; margin-bottom: 10px; line-height: 1.4;
-    }
-    .idea-desc {
-        font-size: 14px; font-weight: 500; color: #94a3b8;
-        text-align: center; line-height: 1.85;
-    }
-
-    /* زر النجمة */
+    .idea-title { font-size: 21px; font-weight: 800; color: #e2e8f0; text-align: center; margin-bottom: 10px; line-height: 1.4; }
+    .idea-desc { font-size: 14px; font-weight: 500; color: #94a3b8; text-align: center; line-height: 1.85; }
     .star-btn {
-        position: absolute; top: 12px; right: 12px;
-        width: 40px; height: 40px; border-radius: 50%;
-        background: #0a0d18; border: 1.5px solid #232a3d;
-        color: #64748b; font-size: 17px;
-        display: flex; align-items: center; justify-content: center;
-        cursor: pointer; transition: all 0.2s;
+        position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%;
+        background: #0a0d18; border: 1.5px solid #232a3d; color: #64748b; font-size: 17px;
+        display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s;
     }
     .star-btn:hover { border-color: #fbbf24; color: #fbbf24; }
-    .star-btn.active {
-        background: rgba(251,191,36,0.15);
-        border-color: #fbbf24; color: #fbbf24;
-        box-shadow: 0 0 14px rgba(251,191,36,0.35);
-    }
-
-    /* الملاحظة */
-    .idea-note-box {
-        margin-top: 16px;
-        background: #0a0d18;
-        border-radius: 10px;
-        padding: 12px;
-        border: 1px solid rgba(255,255,255,0.08);
-    }
-    .idea-note-box label {
-        display: flex; align-items: center; gap: 6px;
-        font-size: 12px; font-weight: 800; color: #fbbf24; margin-bottom: 6px;
-    }
+    .star-btn.active { background: rgba(251,191,36,0.15); border-color: #fbbf24; color: #fbbf24; box-shadow: 0 0 14px rgba(251,191,36,0.35); }
+    .idea-note-box { margin-top: 16px; background: #0a0d18; border-radius: 10px; padding: 12px; border: 1px solid rgba(255,255,255,0.08); }
+    .idea-note-box label { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: #fbbf24; margin-bottom: 6px; }
     .idea-note-box textarea {
         width: 100%; min-height: 64px; resize: vertical;
         background: #060810; border: 1.5px solid #232a3d; border-radius: 8px;
-        color: #e2e8f0; font-family: inherit; font-size: 13px;
-        padding: 8px 10px; line-height: 1.7;
+        color: #e2e8f0; font-family: inherit; font-size: 13px; padding: 8px 10px; line-height: 1.7;
     }
     .idea-note-box textarea:focus { outline: none; border-color: #fbbf24; }
     .idea-note-save {
-        margin-top: 8px; width: 100%; padding: 9px;
-        border-radius: 8px; border: none;
-        background: linear-gradient(135deg, #22c55e, #16a34a);
-        color: #060810; font-family: inherit; font-size: 12.5px; font-weight: 800;
-        cursor: pointer; transition: all 0.2s;
-        display: flex; align-items: center; justify-content: center; gap: 6px;
+        margin-top: 8px; width: 100%; padding: 9px; border-radius: 8px; border: none;
+        background: linear-gradient(135deg, #22c55e, #16a34a); color: #060810;
+        font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+        transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px;
     }
     .idea-note-save:hover { filter: brightness(1.1); }
-    .idea-note-save:disabled { background: #232a3d; color: #64748b; cursor: not-allowed; }
 
-    /* ================= شريط التنقل السفلي ================= */
     .bottom-bar {
-        flex-shrink: 0;
-        background: #0a0d18;
-        border-top: 1px solid rgba(255,255,255,0.08);
+        flex-shrink: 0; background: #0a0d18; border-top: 1px solid rgba(255,255,255,0.08);
         padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px));
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-        z-index: 40;
+        display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 40;
         box-shadow: 0 -2px 10px rgba(0,0,0,0.4);
     }
-    .dots {
-        display: flex; gap: 6px;
-        max-width: 92vw; overflow: hidden;
-        justify-content: center;
-    }
-    .dot {
-        width: 7px; height: 7px; border-radius: 50%;
-        background: #232a3d; transition: all 0.2s; flex-shrink: 0;
-    }
+    .dots { display: flex; gap: 6px; max-width: 92vw; overflow: hidden; justify-content: center; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #232a3d; transition: all 0.2s; flex-shrink: 0; }
     .dot.active { background: #fbbf24; width: 20px; border-radius: 4px; }
-
-    .nav-controls {
-        display: flex; align-items: center; gap: 14px;
-    }
+    .nav-controls { display: flex; align-items: center; gap: 14px; }
     .nav-arrow {
-        width: 40px; height: 40px; border-radius: 50%;
-        background: #141928; border: 1.5px solid #232a3d;
-        color: #94a3b8; font-size: 15px;
-        display: flex; align-items: center; justify-content: center;
-        cursor: pointer; transition: all 0.2s;
+        width: 40px; height: 40px; border-radius: 50%; background: #141928;
+        border: 1.5px solid #232a3d; color: #94a3b8; font-size: 15px;
+        display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s;
     }
     .nav-arrow:hover:not(:disabled) { border-color: #fbbf24; color: #fbbf24; }
     .nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
-    .nav-counter {
-        font-size: 13px; font-weight: 800; color: #fbbf24;
-        min-width: 56px; text-align: center;
-        font-variant-numeric: tabular-nums;
-    }
+    .nav-counter { font-size: 13px; font-weight: 800; color: #fbbf24; min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
 
-    /* ================= قائمة الأفكار ================= */
-    .list-page {
-        position: fixed; inset: 0; z-index: 150; background: #060810;
-        display: none; flex-direction: column; overflow: hidden;
-    }
+    .list-page { position: fixed; inset: 0; z-index: 150; background: #060810; display: none; flex-direction: column; overflow: hidden; }
     .list-page.open { display: flex; }
-    .list-header {
-        background: #0a0d18; padding: 14px 16px;
-        display: flex; justify-content: space-between; align-items: center;
-        border-bottom: 1px solid rgba(255,255,255,0.08);
-        flex-shrink: 0;
-    }
-    .list-header .lh-title {
-        font-size: 16px; font-weight: 800; color: #fbbf24;
-        display: flex; align-items: center; gap: 8px;
-    }
-    .list-close {
-        background: #141928; border: 1.5px solid #232a3d; color: #94a3b8;
-        width: 36px; height: 36px; border-radius: 8px; font-size: 16px;
-        cursor: pointer; display: flex; align-items: center; justify-content: center;
-        transition: all 0.2s;
-    }
-    .list-close:hover { border-color: #ef4444; color: #ef4444; background: rgba(239,68,68,0.1); }
+    .list-header { background: #0a0d18; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); flex-shrink: 0; }
+    .list-header .lh-title { font-size: 16px; font-weight: 800; color: #fbbf24; display: flex; align-items: center; gap: 8px; }
+    .list-close { background: #141928; border: 1.5px solid #232a3d; color: #94a3b8; width: 36px; height: 36px; border-radius: 8px; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .list-body { flex: 1; overflow-y: auto; padding: 12px 16px 30px; }
-
-    .idea-row {
-        background: linear-gradient(145deg, #141928, #0a0d18);
-        border: 1px solid rgba(255,255,255,0.06);
-        border-radius: 10px;
-        padding: 12px 14px;
-        margin-bottom: 10px;
-        display: flex; align-items: center; gap: 12px;
-        cursor: pointer;
-        transition: all 0.2s;
-    }
+    .idea-row { background: linear-gradient(145deg, #141928, #0a0d18); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.2s; }
     .idea-row:hover { border-color: #fbbf24; transform: translateX(-3px); }
-    .idea-row .row-icon {
-        width: 44px; height: 44px; border-radius: 10px;
-        background: rgba(251,191,36,0.1);
-        border: 1px solid rgba(251,191,36,0.25);
-        color: #fbbf24;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 20px; flex-shrink: 0;
-    }
+    .idea-row .row-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.25); color: #fbbf24; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
     .idea-row .row-main { flex: 1; min-width: 0; }
-    .idea-row .row-title {
-        font-size: 14px; font-weight: 800; color: #e2e8f0;
-        margin-bottom: 4px; line-height: 1.4;
-    }
-    .idea-row .row-note {
-        font-size: 11.5px; font-weight: 600; color: #94a3b8;
-        line-height: 1.5;
-        display: flex; align-items: center; gap: 5px;
-    }
+    .idea-row .row-title { font-size: 14px; font-weight: 800; color: #e2e8f0; margin-bottom: 4px; line-height: 1.4; }
+    .idea-row .row-note { font-size: 11.5px; font-weight: 600; color: #94a3b8; line-height: 1.5; display: flex; align-items: center; gap: 5px; }
     .idea-row .row-note.has { color: #fbbf24; }
-    .idea-row .row-star {
-        font-size: 18px; flex-shrink: 0;
-        color: #3a4256;
-    }
+    .idea-row .row-star { font-size: 18px; flex-shrink: 0; color: #3a4256; }
     .idea-row .row-star.active { color: #fbbf24; text-shadow: 0 0 10px rgba(251,191,36,0.5); }
+    .list-empty { text-align: center; padding: 50px 20px; color: #64748b; font-weight: 700; }
 
-    .list-empty {
-        text-align: center; padding: 50px 20px;
-        color: #64748b; font-weight: 700;
-    }
-
-    /* ================= التحميل والتوست ================= */
     .loading-overlay { position: fixed; inset: 0; z-index: 300; background: rgba(6,8,16,0.92); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
     .loading-overlay.open { display: flex; }
     .loading-overlay .spinner { width: 44px; height: 44px; border: 4px solid #232a3d; border-top-color: #fbbf24; border-radius: 50%; animation: spin 0.8s linear infinite; }
@@ -283,18 +134,19 @@
     .toast.error { border-color: #ef4444; color: #f87171; }
     .toast.success { border-color: #22c55e; color: #4ade80; }
 
-    @media (max-width: 640px) {
-        .app-header { padding: 8px 12px; }
-        .app-header .brand svg { width: 68px; }
-        .app-header .brand .brand-text { font-size: 14px; }
-        .header-btn { padding: 7px 11px; font-size: 12px; }
-        .slide { padding: 12px 12px 90px; }
-        .idea-card { padding: 20px 16px 16px; }
-        .idea-title { font-size: 18px; }
-        .idea-desc { font-size: 13px; }
-        .idea-icon { width: 68px; height: 68px; font-size: 32px; }
-        .nav-arrow { width: 36px; height: 36px; }
-        .bottom-bar { padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 6px; }
+    /* شاشة الخطأ */
+    .error-box {
+        max-width: 480px; margin: 40px auto; padding: 20px;
+        background: rgba(239,68,68,0.08); border: 1px dashed rgba(239,68,68,0.5);
+        border-radius: 10px; text-align: center;
+    }
+    .error-box i { font-size: 36px; color: #f87171; display: block; margin-bottom: 12px; }
+    .error-box .err-title { font-size: 16px; font-weight: 800; color: #f87171; margin-bottom: 8px; }
+    .error-box .err-msg { font-size: 12.5px; color: #94a3b8; line-height: 1.7; word-break: break-word; font-family: monospace; direction: ltr; text-align: left; background: #060810; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+    .error-box button {
+        padding: 10px 22px; border-radius: 8px; border: none;
+        background: linear-gradient(135deg, #fbbf24, #d4a373); color: #060810;
+        font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
     }
 </style>
 </head>
@@ -307,33 +159,18 @@
 <div class="toast" id="toast"></div>
 
 <div class="app-shell">
-
-    <!-- الهيدر -->
     <div class="app-header">
         <div class="brand">
-            <svg viewBox="0 0 1000 550" xmlns="http://www.w3.org/2000/svg" aria-label="شعار فندق حياة المدينة">
-                <rect x="85" y="30" width="38" height="490" fill="#454B7E" />
-                <rect x="240" y="30" width="38" height="490" fill="#454B7E" />
-                <rect x="331" y="30" width="38" height="490" fill="#A19C96" />
-                <polygon points="369,30 500,240 631,30 660,30 660,520 631,520 631,155 500,345 369,155 369,520 340,520 340,30" fill="#A19C96" />
-                <rect x="631" y="30" width="38" height="490" fill="#A19C96" />
-                <rect x="722" y="30" width="38" height="490" fill="#454B7E" />
-                <rect x="877" y="30" width="38" height="490" fill="#454B7E" />
-                <path d="M 20 370 C 140 290, 320 245, 500 240 C 680 235, 860 290, 980 370 L 955 395 C 840 320, 680 270, 500 265 C 320 260, 160 320, 45 395 Z" fill="#454B7E" />
-            </svg>
             <div class="brand-text">الأفكار</div>
         </div>
-        <div class="header-actions">
-            <button class="header-btn" onclick="openListPage()"><i class="fas fa-list"></i> القائمة</button>
-        </div>
+        <button class="header-btn" onclick="startApp()"><i class="fas fa-rotate"></i> إعادة المحاولة</button>
+        <button class="header-btn" onclick="openListPage()"><i class="fas fa-list"></i> القائمة</button>
     </div>
 
-    <!-- المسرح -->
     <div class="stage-wrap" id="stageWrap">
         <div class="stage-track" id="stageTrack"></div>
     </div>
 
-    <!-- شريط التنقل السفلي (ثابت داخل الحاوية) -->
     <div class="bottom-bar">
         <div class="dots" id="dots"></div>
         <div class="nav-controls">
@@ -342,10 +179,8 @@
             <button class="nav-arrow" id="nextBtn" onclick="goNext()"><i class="fas fa-chevron-left"></i></button>
         </div>
     </div>
-
 </div>
 
-<!-- صفحة القائمة -->
 <div class="list-page" id="listPage">
     <div class="list-header">
         <div class="lh-title"><i class="fas fa-lightbulb"></i> قائمة الأفكار</div>
@@ -361,10 +196,16 @@
    ================================================================ */
 const SUPABASE_URL = 'https://qkfzbncbsutmmrjabmki.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_J8XqNl6HUVlRKiRGDqP7vQ_l0j6QWWx';
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let sb = null;
+try {
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+} catch (e) {
+    console.error('Supabase init failed', e);
+}
 
 /* ================================================================
-   إعدادات الجدول (مطابقة لجدول devp_ideas)
+   إعدادات الجدول
    ================================================================ */
 const TABLE = 'devp_ideas';
 const COL = {
@@ -377,9 +218,6 @@ const COL = {
     sort: 'sort_order'
 };
 
-/* ================================================================
-   الحالة
-   ================================================================ */
 let ideas = [];
 let currentIndex = 0;
 let realtimeChannel = null;
@@ -408,14 +246,37 @@ function showToast(msg, type) {
     toastTimer = setTimeout(() => { t.className = 'toast ' + (type || ''); }, 3000);
 }
 
+function showErrorOnStage(title, details) {
+    const track = document.getElementById('stageTrack');
+    track.style.transform = 'translateX(0%)';
+    track.innerHTML = `
+        <div class="slide">
+            <div class="error-box">
+                <i class="fas fa-triangle-exclamation"></i>
+                <div class="err-title">${escapeHtml(title)}</div>
+                <div class="err-msg">${escapeHtml(details || '')}</div>
+                <button onclick="startApp()"><i class="fas fa-rotate"></i> إعادة المحاولة</button>
+            </div>
+        </div>`;
+    document.getElementById('navCounter').textContent = '0 / 0';
+    document.getElementById('dots').innerHTML = '';
+    document.getElementById('prevBtn').disabled = true;
+    document.getElementById('nextBtn').disabled = true;
+}
+
 /* ================================================================
    Supabase — قراءة
    ================================================================ */
 async function fetchIdeas() {
+    if (!sb) throw new Error('Supabase client not initialized');
     let query = sb.from(TABLE).select('*');
     if (COL.sort) query = query.order(COL.sort, { ascending: true });
     const { data, error } = await query;
-    if (error) { console.error('fetchIdeas', error); return []; }
+    if (error) {
+        console.error('fetchIdeas error:', error);
+        throw new Error(`[${error.code || 'ERR'}] ${error.message || JSON.stringify(error)}`);
+    }
+    console.log('fetchIdeas data:', data);
     return (data || []).map(r => ({
         id: r[COL.id],
         title: r[COL.title] || '',
@@ -430,30 +291,28 @@ async function fetchIdeas() {
    Supabase — كتابة
    ================================================================ */
 async function updateStar(id, starred) {
-    const payload = {};
-    payload[COL.starred] = !!starred;
+    const payload = {}; payload[COL.starred] = !!starred;
     const { error } = await sb.from(TABLE).update(payload).eq(COL.id, id);
-    if (error) { console.error('updateStar', error); throw error; }
+    if (error) throw error;
 }
 async function updateNote(id, note) {
-    const payload = {};
-    payload[COL.note] = note || '';
+    const payload = {}; payload[COL.note] = note || '';
     const { error } = await sb.from(TABLE).update(payload).eq(COL.id, id);
-    if (error) { console.error('updateNote', error); throw error; }
+    if (error) throw error;
 }
 
 /* ================================================================
    Realtime
    ================================================================ */
 function startRealtime() {
+    if (!sb) return;
     if (realtimeChannel) { sb.removeChannel(realtimeChannel); realtimeChannel = null; }
     realtimeChannel = sb
         .channel('devp-ideas-rt')
-        .on('postgres_changes',
-            { event: '*', schema: 'public', table: TABLE },
-            () => {
-                clearTimeout(realtimeDebounce);
-                realtimeDebounce = setTimeout(async () => {
+        .on('postgres_changes', { event: '*', schema: 'public', table: TABLE }, () => {
+            clearTimeout(realtimeDebounce);
+            realtimeDebounce = setTimeout(async () => {
+                try {
                     const fresh = await fetchIdeas();
                     if (fresh.length) {
                         const curId = ideas[currentIndex] && ideas[currentIndex].id;
@@ -462,25 +321,21 @@ function startRealtime() {
                         currentIndex = idx >= 0 ? idx : Math.min(currentIndex, ideas.length - 1);
                         renderAll();
                     }
-                }, 350);
-            }
-        )
+                } catch (e) { console.error(e); }
+            }, 350);
+        })
         .subscribe();
 }
 
 /* ================================================================
-   العرض — المسرح
+   العرض
    ================================================================ */
-function renderAll() {
-    renderStage();
-    renderDots();
-    renderNav();
-}
+function renderAll() { renderStage(); renderDots(); renderNav(); }
 
 function renderStage() {
     const track = document.getElementById('stageTrack');
     if (!ideas.length) {
-        track.innerHTML = `<div class="slide"><div class="list-empty"><i class="fas fa-inbox" style="font-size:32px;display:block;margin-bottom:10px;"></i>لا توجد أفكار بعد</div></div>`;
+        track.innerHTML = `<div class="slide"><div class="list-empty"><i class="fas fa-inbox" style="font-size:32px;display:block;margin-bottom:10px;"></i>لا توجد أفكار في الجدول</div></div>`;
         return;
     }
     track.innerHTML = ideas.map((it, i) => {
@@ -490,18 +345,14 @@ function renderStage() {
         return `
         <div class="slide" data-index="${i}">
             <div class="idea-card">
-                <button class="star-btn ${starCls}" onclick="toggleStar(${i})" title="تمييز الفكرة">
-                    <i class="${starIcon}"></i>
-                </button>
+                <button class="star-btn ${starCls}" onclick="toggleStar(${i})"><i class="${starIcon}"></i></button>
                 <div class="idea-icon"><i class="fas ${escapeHtml(it.icon)}"></i></div>
                 <div class="idea-title">${escapeHtml(it.title)}</div>
                 <div class="idea-desc">${escapeHtml(it.description)}</div>
                 <div class="idea-note-box">
                     <label><i class="fas fa-pen"></i> ملاحظة على الفكرة</label>
                     <textarea id="note-${i}" placeholder="اكتب ملاحظتك هنا...">${noteVal}</textarea>
-                    <button class="idea-note-save" onclick="saveNote(${i})">
-                        <i class="fas fa-floppy-disk"></i> حفظ الملاحظة
-                    </button>
+                    <button class="idea-note-save" onclick="saveNote(${i})"><i class="fas fa-floppy-disk"></i> حفظ الملاحظة</button>
                 </div>
             </div>
         </div>`;
@@ -512,60 +363,29 @@ function renderStage() {
 function renderDots() {
     const dots = document.getElementById('dots');
     if (!ideas.length) { dots.innerHTML = ''; return; }
-    dots.innerHTML = ideas.map((_, i) =>
-        `<span class="dot ${i === currentIndex ? 'active' : ''}"></span>`
-    ).join('');
+    dots.innerHTML = ideas.map((_, i) => `<span class="dot ${i === currentIndex ? 'active' : ''}"></span>`).join('');
 }
-
 function renderNav() {
     const counter = document.getElementById('navCounter');
     const prev = document.getElementById('prevBtn');
     const next = document.getElementById('nextBtn');
-    if (!ideas.length) {
-        counter.textContent = '0 / 0';
-        prev.disabled = true; next.disabled = true;
-        return;
-    }
+    if (!ideas.length) { counter.textContent = '0 / 0'; prev.disabled = true; next.disabled = true; return; }
     counter.textContent = `${currentIndex + 1} / ${ideas.length}`;
     prev.disabled = currentIndex <= 0;
     next.disabled = currentIndex >= ideas.length - 1;
 }
-
 function applyTrackTransform() {
-    const track = document.getElementById('stageTrack');
-    track.style.transform = `translateX(${currentIndex * 100}%)`;
+    document.getElementById('stageTrack').style.transform = `translateX(${currentIndex * 100}%)`;
 }
-
-function goNext() {
-    if (currentIndex < ideas.length - 1) {
-        currentIndex++;
-        applyTrackTransform();
-        renderDots();
-        renderNav();
-    }
-}
-function goPrev() {
-    if (currentIndex > 0) {
-        currentIndex--;
-        applyTrackTransform();
-        renderDots();
-        renderNav();
-    }
-}
-function goToIndex(i) {
-    if (i < 0 || i >= ideas.length) return;
-    currentIndex = i;
-    applyTrackTransform();
-    renderDots();
-    renderNav();
-}
+function goNext() { if (currentIndex < ideas.length - 1) { currentIndex++; applyTrackTransform(); renderDots(); renderNav(); } }
+function goPrev() { if (currentIndex > 0) { currentIndex--; applyTrackTransform(); renderDots(); renderNav(); } }
+function goToIndex(i) { if (i < 0 || i >= ideas.length) return; currentIndex = i; applyTrackTransform(); renderDots(); renderNav(); }
 
 /* ================================================================
    النجمة والملاحظة
    ================================================================ */
 async function toggleStar(i) {
-    const it = ideas[i];
-    if (!it) return;
+    const it = ideas[i]; if (!it) return;
     const newVal = !it.starred;
     it.starred = newVal;
     refreshStarUI(i);
@@ -573,12 +393,11 @@ async function toggleStar(i) {
         await updateStar(it.id, newVal);
         showToast(newVal ? 'تم تمييز الفكرة بنجمة' : 'تم إلغاء التمييز', 'success');
     } catch (e) {
-        it.starred = !newVal;
-        refreshStarUI(i);
+        console.error(e);
+        it.starred = !newVal; refreshStarUI(i);
         showToast('فشل الحفظ — تحقق من الاتصال', 'error');
     }
 }
-
 function refreshStarUI(i) {
     const slide = document.querySelector(`.slide[data-index="${i}"]`);
     if (slide) {
@@ -589,16 +408,11 @@ function refreshStarUI(i) {
             if (ic) ic.className = ideas[i].starred ? 'fa-solid fa-star' : 'fa-regular fa-star';
         }
     }
-    if (document.getElementById('listPage').classList.contains('open')) {
-        renderList();
-    }
+    if (document.getElementById('listPage').classList.contains('open')) renderList();
 }
-
 async function saveNote(i) {
-    const it = ideas[i];
-    if (!it) return;
-    const el = document.getElementById(`note-${i}`);
-    if (!el) return;
+    const it = ideas[i]; if (!it) return;
+    const el = document.getElementById(`note-${i}`); if (!el) return;
     const val = el.value.trim();
     showLoading('جاري حفظ الملاحظة...');
     try {
@@ -606,6 +420,7 @@ async function saveNote(i) {
         it.note = val;
         showToast('تم حفظ الملاحظة', 'success');
     } catch (e) {
+        console.error(e);
         showToast('فشل حفظ الملاحظة', 'error');
     }
     hideLoading();
@@ -614,18 +429,12 @@ async function saveNote(i) {
 /* ================================================================
    صفحة القائمة
    ================================================================ */
-function openListPage() {
-    renderList();
-    document.getElementById('listPage').classList.add('open');
-}
-function closeListPage() {
-    document.getElementById('listPage').classList.remove('open');
-}
-
+function openListPage() { renderList(); document.getElementById('listPage').classList.add('open'); }
+function closeListPage() { document.getElementById('listPage').classList.remove('open'); }
 function renderList() {
     const body = document.getElementById('listBody');
     if (!ideas.length) {
-        body.innerHTML = `<div class="list-empty"><i class="fas fa-inbox" style="font-size:32px;display:block;margin-bottom:10px;"></i>لا توجد أفكار بعد</div>`;
+        body.innerHTML = `<div class="list-empty"><i class="fas fa-inbox" style="font-size:32px;display:block;margin-bottom:10px;"></i>لا توجد أفكار</div>`;
         return;
     }
     body.innerHTML = ideas.map((it, i) => {
@@ -646,41 +455,21 @@ function renderList() {
         </div>`;
     }).join('');
 }
-
-function jumpToIdea(i) {
-    closeListPage();
-    goToIndex(i);
-}
+function jumpToIdea(i) { closeListPage(); goToIndex(i); }
 
 /* ================================================================
-   السحب (Swipe)
+   Swipe
    ================================================================ */
 function initSwipe() {
     const wrap = document.getElementById('stageWrap');
     const track = document.getElementById('stageTrack');
-    let startX = 0, startY = 0, dragging = false, lockedAxis = null;
-    let currentTranslatePct = 0;
-    let startTime = 0;
-
+    let startX = 0, startY = 0, dragging = false, lockedAxis = null, currentTranslatePct = 0, startTime = 0;
     function getCurrentPct() { return currentIndex * 100; }
-
-    function begin(x, y) {
-        startX = x; startY = y;
-        dragging = true; lockedAxis = null;
-        currentTranslatePct = getCurrentPct();
-        startTime = Date.now();
-        track.style.transition = 'none';
-    }
-
+    function begin(x, y) { startX = x; startY = y; dragging = true; lockedAxis = null; currentTranslatePct = getCurrentPct(); startTime = Date.now(); track.style.transition = 'none'; }
     function move(x, y) {
         if (!dragging) return;
-        const dx = x - startX;
-        const dy = y - startY;
-        if (lockedAxis === null) {
-            if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
-                lockedAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-            }
-        }
+        const dx = x - startX, dy = y - startY;
+        if (lockedAxis === null) { if (Math.abs(dx) > 8 || Math.abs(dy) > 8) lockedAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; }
         if (lockedAxis !== 'x') return;
         const wrapW = wrap.clientWidth || 1;
         const pctDelta = (-dx / wrapW) * 100;
@@ -690,81 +479,43 @@ function initSwipe() {
         if (target > max) target = max + (target - max) * 0.25;
         track.style.transform = `translateX(${target}%)`;
     }
-
     function end(x, y) {
         if (!dragging) return;
-        dragging = false;
-        track.style.transition = '';
+        dragging = false; track.style.transition = '';
         if (lockedAxis !== 'x') return;
-        const dx = x - startX;
-        const dt = Date.now() - startTime;
-        const wrapW = wrap.clientWidth || 1;
-        const distPct = (-dx / wrapW) * 100;
-        const velocity = Math.abs(distPct) / Math.max(dt, 1);
-
+        const dx = x - startX, dt = Date.now() - startTime, wrapW = wrap.clientWidth || 1;
+        const distPct = (-dx / wrapW) * 100, velocity = Math.abs(distPct) / Math.max(dt, 1);
         let newIndex = currentIndex;
         if (distPct > 18 || (velocity > 0.4 && distPct > 4)) newIndex = currentIndex + 1;
         else if (distPct < -18 || (velocity > 0.4 && distPct < -4)) newIndex = currentIndex - 1;
         if (newIndex < 0) newIndex = 0;
         if (newIndex > ideas.length - 1) newIndex = ideas.length - 1;
         currentIndex = newIndex;
-        applyTrackTransform();
-        renderDots();
-        renderNav();
+        applyTrackTransform(); renderDots(); renderNav();
     }
-
-    wrap.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
-        begin(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
+    wrap.addEventListener('touchstart', (e) => { if (e.touches.length === 1) begin(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
     wrap.addEventListener('touchmove', (e) => {
         if (!dragging || e.touches.length !== 1) return;
-        const t = e.touches[0];
-        const dy = t.clientY - startY;
-        const dx = t.clientX - startX;
-        if (lockedAxis === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
-            lockedAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-        }
+        const t = e.touches[0]; const dx = t.clientX - startX, dy = t.clientY - startY;
+        if (lockedAxis === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) lockedAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
         if (lockedAxis === 'x') e.preventDefault();
         move(t.clientX, t.clientY);
     }, { passive: false });
-    wrap.addEventListener('touchend', (e) => {
-        if (!dragging) return;
-        const t = e.changedTouches[0];
-        end(t.clientX, t.clientY);
-    });
-    wrap.addEventListener('touchcancel', (e) => {
-        if (!dragging) return;
-        const t = e.changedTouches[0];
-        end(t.clientX, t.clientY);
-    });
-
+    wrap.addEventListener('touchend', (e) => { if (dragging) { const t = e.changedTouches[0]; end(t.clientX, t.clientY); } });
+    wrap.addEventListener('touchcancel', (e) => { if (dragging) { const t = e.changedTouches[0]; end(t.clientX, t.clientY); } });
     wrap.addEventListener('mousedown', (e) => {
         if (e.button !== 0) return;
         const tag = (e.target.tagName || '').toLowerCase();
         if (tag === 'textarea' || tag === 'button' || tag === 'input') return;
         begin(e.clientX, e.clientY);
     });
-    window.addEventListener('mousemove', (e) => {
-        if (!dragging) return;
-        move(e.clientX, e.clientY);
-    });
-    window.addEventListener('mouseup', (e) => {
-        if (!dragging) return;
-        end(e.clientX, e.clientY);
-    });
+    window.addEventListener('mousemove', (e) => { if (dragging) move(e.clientX, e.clientY); });
+    window.addEventListener('mouseup', (e) => { if (dragging) end(e.clientX, e.clientY); });
 }
 
-/* ================================================================
-   لوحة المفاتيح
-   ================================================================ */
 document.addEventListener('keydown', (e) => {
-    if (document.getElementById('listPage').classList.contains('open')) {
-        if (e.key === 'Escape') closeListPage();
-        return;
-    }
-    if (e.key === 'ArrowLeft') goNext();
-    else if (e.key === 'ArrowRight') goPrev();
+    if (document.getElementById('listPage').classList.contains('open')) { if (e.key === 'Escape') closeListPage(); return; }
+    if (e.key === 'ArrowLeft') goNext(); else if (e.key === 'ArrowRight') goPrev();
 });
 
 /* ================================================================
@@ -773,15 +524,17 @@ document.addEventListener('keydown', (e) => {
 async function startApp() {
     showLoading('جاري تحميل الأفكار...');
     try {
+        if (!sb) throw new Error('Supabase client not initialized — تحقق من إعدادات URL/KEY');
         ideas = await fetchIdeas();
+        hideLoading();
+        currentIndex = 0;
+        renderAll();
+        startRealtime();
     } catch (e) {
-        console.error(e);
-        showToast('فشل تحميل الأفكار — تحقق من الاتصال', 'error');
+        hideLoading();
+        console.error('startApp error:', e);
+        showErrorOnStage('فشل تحميل الأفكار', e && e.message ? e.message : String(e));
     }
-    hideLoading();
-    currentIndex = 0;
-    renderAll();
-    startRealtime();
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
