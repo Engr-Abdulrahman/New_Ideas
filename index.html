@@ -6,7 +6,6 @@
 <title>أفكار تطويرية — فندق حياة المدينة</title>
 
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
 <style>
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -48,7 +47,6 @@
         scrollbar-width: thin; scrollbar-color: #232a3d #060810; -webkit-overflow-scrolling: touch;
     }
 
-    /* بدون بطاقة خلفية — المحتوى مباشرة */
     .idea-content {
         width: 100%; max-width: 560px;
         display: flex; flex-direction: column; align-items: center;
@@ -63,9 +61,9 @@
         border: 2px solid rgba(251,191,36,0.35);
         color: #fbbf24;
         display: flex; align-items: center; justify-content: center;
-        font-size: 60px;
         box-shadow: 0 0 40px rgba(251,191,36,0.18);
     }
+    .idea-icon svg { width: 60px; height: 60px; stroke-width: 1.6; }
     .idea-title {
         font-size: 24px; font-weight: 800; color: #e2e8f0;
         margin-bottom: 12px; line-height: 1.4;
@@ -96,6 +94,7 @@
         background: #141928; border: 1.5px solid #232a3d; color: #94a3b8;
     }
     .action-btn:hover { border-color: #fbbf24; color: #fbbf24; }
+    .action-btn svg { width: 17px; height: 17px; stroke-width: 2; }
     .action-btn.star-active {
         background: rgba(251,191,36,0.15);
         border-color: #fbbf24; color: #fbbf24;
@@ -119,9 +118,10 @@
     .nav-controls { display: flex; align-items: center; gap: 14px; }
     .nav-arrow {
         width: 40px; height: 40px; border-radius: 50%; background: #141928;
-        border: 1.5px solid #232a3d; color: #94a3b8; font-size: 15px;
+        border: 1.5px solid #232a3d; color: #94a3b8;
         display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s;
     }
+    .nav-arrow svg { width: 18px; height: 18px; stroke-width: 2; }
     .nav-arrow:hover:not(:disabled) { border-color: #fbbf24; color: #fbbf24; }
     .nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
     .nav-counter { font-size: 13px; font-weight: 800; color: #fbbf24; min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
@@ -130,65 +130,39 @@
     .list-page.open { display: flex; }
     .list-header { background: #0a0d18; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); flex-shrink: 0; }
     .list-header .lh-title { font-size: 16px; font-weight: 800; color: #fbbf24; display: flex; align-items: center; gap: 8px; }
-    .list-close { background: #141928; border: 1.5px solid #232a3d; color: #94a3b8; width: 36px; height: 36px; border-radius: 8px; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .list-header .lh-title svg { width: 18px; height: 18px; stroke-width: 2; }
+    .list-close { background: #141928; border: 1.5px solid #232a3d; color: #94a3b8; width: 36px; height: 36px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .list-close svg { width: 18px; height: 18px; stroke-width: 2; }
     .list-body { flex: 1; overflow-y: auto; padding: 12px 16px 30px; }
     .idea-row { background: linear-gradient(145deg, #141928, #0a0d18); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.2s; }
     .idea-row:hover { border-color: #fbbf24; transform: translateX(-3px); }
-    .idea-row .row-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.25); color: #fbbf24; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .idea-row .row-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.25); color: #fbbf24; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .idea-row .row-icon svg { width: 22px; height: 22px; stroke-width: 1.8; }
     .idea-row .row-main { flex: 1; min-width: 0; }
     .idea-row .row-title { font-size: 14px; font-weight: 800; color: #e2e8f0; margin-bottom: 4px; line-height: 1.4; }
     .idea-row .row-note { font-size: 11.5px; font-weight: 600; color: #94a3b8; line-height: 1.5; display: flex; align-items: center; gap: 5px; }
     .idea-row .row-note.has { color: #fbbf24; }
-    .idea-row .row-star { font-size: 18px; flex-shrink: 0; color: #3a4256; }
-    .idea-row .row-star.active { color: #fbbf24; text-shadow: 0 0 10px rgba(251,191,36,0.5); }
+    .idea-row .row-note svg { width: 13px; height: 13px; stroke-width: 2; flex-shrink: 0; }
+    .idea-row .row-star { flex-shrink: 0; color: #3a4256; display: flex; align-items: center; }
+    .idea-row .row-star svg { width: 18px; height: 18px; stroke-width: 2; }
+    .idea-row .row-star.active { color: #fbbf24; }
+    .idea-row .row-star.active svg { filter: drop-shadow(0 0 6px rgba(251,191,36,0.6)); }
     .list-empty { text-align: center; padding: 50px 20px; color: #64748b; font-weight: 700; }
 
-    /* نافذة الملاحظة الداخلية (محدودة) */
-    .note-modal {
-        position: fixed; inset: 0; z-index: 175;
-        background: rgba(0,0,0,0.75);
-        display: none; align-items: center; justify-content: center;
-        padding: 20px;
-    }
+    /* نافذة الملاحظة الداخلية */
+    .note-modal { position: fixed; inset: 0; z-index: 175; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 20px; }
     .note-modal.open { display: flex; }
-    .note-modal-card {
-        background: linear-gradient(145deg, #141928, #0a0d18);
-        border: 1px solid rgba(251,191,36,0.3);
-        border-radius: 12px;
-        padding: 18px;
-        width: 100%; max-width: 380px;
-        box-shadow: 0 10px 40px rgba(0,0,0,0.7);
-        text-align: center;
-    }
-    .note-modal-card .nm-title {
-        font-size: 15px; font-weight: 800; color: #fbbf24;
-        margin-bottom: 12px;
-        display: flex; align-items: center; justify-content: center; gap: 8px;
-    }
-    .note-modal-card textarea {
-        width: 100%; min-height: 90px; max-height: 180px; resize: vertical;
-        background: #060810; border: 1.5px solid #232a3d; border-radius: 8px;
-        color: #e2e8f0; font-family: inherit; font-size: 13px;
-        padding: 10px; line-height: 1.7;
-    }
+    .note-modal-card { background: linear-gradient(145deg, #141928, #0a0d18); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 18px; width: 100%; max-width: 380px; box-shadow: 0 10px 40px rgba(0,0,0,0.7); text-align: center; }
+    .note-modal-card .nm-title { font-size: 15px; font-weight: 800; color: #fbbf24; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .note-modal-card .nm-title svg { width: 17px; height: 17px; stroke-width: 2; }
+    .note-modal-card textarea { width: 100%; min-height: 90px; max-height: 180px; resize: vertical; background: #060810; border: 1.5px solid #232a3d; border-radius: 8px; color: #e2e8f0; font-family: inherit; font-size: 13px; padding: 10px; line-height: 1.7; }
     .note-modal-card textarea:focus { outline: none; border-color: #fbbf24; }
-    .note-modal-actions {
-        display: flex; gap: 8px; margin-top: 12px;
-    }
-    .note-modal-actions button {
-        flex: 1; padding: 11px; border-radius: 8px;
-        font-family: inherit; font-size: 13px; font-weight: 800;
-        cursor: pointer; transition: all 0.2s;
-        border: 1.5px solid transparent;
-        display: flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .note-modal-actions .nm-save {
-        background: linear-gradient(135deg, #22c55e, #16a34a); color: #060810;
-    }
+    .note-modal-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .note-modal-actions button { flex: 1; padding: 11px; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.2s; border: 1.5px solid transparent; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .note-modal-actions button svg { width: 16px; height: 16px; stroke-width: 2; }
+    .note-modal-actions .nm-save { background: linear-gradient(135deg, #22c55e, #16a34a); color: #060810; }
     .note-modal-actions .nm-save:hover { filter: brightness(1.1); }
-    .note-modal-actions .nm-cancel {
-        background: #141928; border-color: #232a3d; color: #94a3b8;
-    }
+    .note-modal-actions .nm-cancel { background: #141928; border-color: #232a3d; color: #94a3b8; }
     .note-modal-actions .nm-cancel:hover { border-color: #ef4444; color: #ef4444; }
 
     .loading-overlay { position: fixed; inset: 0; z-index: 300; background: rgba(6,8,16,0.92); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
@@ -202,18 +176,15 @@
     .toast.error { border-color: #ef4444; color: #f87171; }
     .toast.success { border-color: #22c55e; color: #4ade80; }
 
-    .error-box {
-        max-width: 480px; margin: 40px auto; padding: 20px;
-        background: rgba(239,68,68,0.08); border: 1px dashed rgba(239,68,68,0.5);
-        border-radius: 10px; text-align: center;
-    }
-    .error-box i { font-size: 36px; color: #f87171; display: block; margin-bottom: 12px; }
+    .error-box { max-width: 480px; margin: 40px auto; padding: 20px; background: rgba(239,68,68,0.08); border: 1px dashed rgba(239,68,68,0.5); border-radius: 10px; text-align: center; }
+    .error-box svg { width: 36px; height: 36px; color: #f87171; display: block; margin: 0 auto 12px; stroke-width: 2; }
     .error-box .err-title { font-size: 16px; font-weight: 800; color: #f87171; margin-bottom: 8px; }
     .error-box .err-msg { font-size: 12.5px; color: #94a3b8; line-height: 1.7; word-break: break-word; font-family: monospace; direction: ltr; text-align: left; background: #060810; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
     .error-box button { padding: 10px 22px; border-radius: 8px; border: none; background: linear-gradient(135deg, #fbbf24, #d4a373); color: #060810; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
 
     @media (max-width: 640px) {
-        .idea-icon { width: 100px; height: 100px; font-size: 48px; }
+        .idea-icon { width: 100px; height: 100px; }
+        .idea-icon svg { width: 50px; height: 50px; }
         .idea-title { font-size: 20px; }
         .idea-desc { font-size: 14px; }
         .action-btn { font-size: 12.5px; padding: 10px; }
@@ -232,8 +203,8 @@
     <div class="app-header">
         <div class="brand"><div class="brand-text">الأفكار</div></div>
         <div style="display:flex;gap:6px;">
-            <button class="header-btn" onclick="startApp()"><i class="fas fa-rotate"></i></button>
-            <button class="header-btn" onclick="openListPage()"><i class="fas fa-list"></i> القائمة</button>
+            <button class="header-btn" onclick="startApp()"><i data-lucide="rotate-cw"></i></button>
+            <button class="header-btn" onclick="openListPage()"><i data-lucide="list"></i> القائمة</button>
         </div>
     </div>
 
@@ -244,19 +215,19 @@
     <!-- أزرار ثابتة فوق شريط التنقل -->
     <div class="action-bar" id="actionBar">
         <button class="action-btn" id="starActionBtn" onclick="toggleStarCurrent()">
-            <i class="fa-regular fa-star"></i> <span>تمييز بنجمة</span>
+            <i data-lucide="star"></i> <span>تمييز بنجمة</span>
         </button>
         <button class="action-btn" id="noteActionBtn" onclick="openNoteModal()">
-            <i class="fas fa-pen"></i> <span>إضافة ملاحظة</span>
+            <i data-lucide="pencil"></i> <span>إضافة ملاحظة</span>
         </button>
     </div>
 
     <div class="bottom-bar">
         <div class="dots" id="dots"></div>
         <div class="nav-controls">
-            <button class="nav-arrow" id="prevBtn" onclick="goPrev()"><i class="fas fa-chevron-right"></i></button>
+            <button class="nav-arrow" id="prevBtn" onclick="goPrev()"><i data-lucide="chevron-right"></i></button>
             <div class="nav-counter" id="navCounter">— / —</div>
-            <button class="nav-arrow" id="nextBtn" onclick="goNext()"><i class="fas fa-chevron-left"></i></button>
+            <button class="nav-arrow" id="nextBtn" onclick="goNext()"><i data-lucide="chevron-left"></i></button>
         </div>
     </div>
 </div>
@@ -264,8 +235,8 @@
 <!-- صفحة القائمة -->
 <div class="list-page" id="listPage">
     <div class="list-header">
-        <div class="lh-title"><i class="fas fa-lightbulb"></i> قائمة الأفكار</div>
-        <button class="list-close" onclick="closeListPage()"><i class="fas fa-xmark"></i></button>
+        <div class="lh-title"><i data-lucide="lightbulb"></i> قائمة الأفكار</div>
+        <button class="list-close" onclick="closeListPage()"><i data-lucide="x"></i></button>
     </div>
     <div class="list-body" id="listBody"></div>
 </div>
@@ -273,16 +244,17 @@
 <!-- نافذة الملاحظة -->
 <div class="note-modal" id="noteModal">
     <div class="note-modal-card">
-        <div class="nm-title"><i class="fas fa-pen"></i> <span id="noteModalTitle">ملاحظة على الفكرة</span></div>
+        <div class="nm-title"><i data-lucide="pencil"></i> <span id="noteModalTitle">ملاحظة على الفكرة</span></div>
         <textarea id="noteModalInput" placeholder="اكتب ملاحظتك هنا..." maxlength="500"></textarea>
         <div class="note-modal-actions">
-            <button class="nm-save" onclick="saveNoteFromModal()"><i class="fas fa-floppy-disk"></i> حفظ</button>
-            <button class="nm-cancel" onclick="closeNoteModal()"><i class="fas fa-xmark"></i> إلغاء</button>
+            <button class="nm-save" onclick="saveNoteFromModal()"><i data-lucide="save"></i> حفظ</button>
+            <button class="nm-cancel" onclick="closeNoteModal()"><i data-lucide="x"></i> إلغاء</button>
         </div>
     </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <script>
 /* ================================================================
    إعدادات Supabase
@@ -305,7 +277,22 @@ let realtimeDebounce = null;
 let noteModalIndex = null;
 
 /* ================================================================
-   أدوات
+   أدوات Lucide
+   ================================================================ */
+function renderLucide() {
+    try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+        }
+    } catch (e) { console.error('lucide', e); }
+}
+function iconHtml(name, size) {
+    const s = size || 24;
+    return `<i data-lucide="${escapeHtml(name)}" style="width:${s}px;height:${s}px;"></i>`;
+}
+
+/* ================================================================
+   أدوات عامة
    ================================================================ */
 function escapeHtml(str) {
     if (!str) return '';
@@ -332,10 +319,10 @@ function showErrorOnStage(title, details) {
     track.innerHTML = `
         <div class="slide">
             <div class="error-box">
-                <i class="fas fa-triangle-exclamation"></i>
+                <i data-lucide="triangle-alert" style="width:36px;height:36px;"></i>
                 <div class="err-title">${escapeHtml(title)}</div>
                 <div class="err-msg">${escapeHtml(details || '')}</div>
-                <button onclick="startApp()"><i class="fas fa-rotate"></i> إعادة المحاولة</button>
+                <button onclick="startApp()"><i data-lucide="rotate-cw"></i> إعادة المحاولة</button>
             </div>
         </div>`;
     document.getElementById('navCounter').textContent = '0 / 0';
@@ -343,6 +330,7 @@ function showErrorOnStage(title, details) {
     document.getElementById('prevBtn').disabled = true;
     document.getElementById('nextBtn').disabled = true;
     document.getElementById('actionBar').style.display = 'none';
+    renderLucide();
 }
 
 /* ================================================================
@@ -360,7 +348,7 @@ async function fetchIdeas() {
     return (data || []).map(r => ({
         id: r[COL.id],
         title: r[COL.title] || '',
-        icon: r[COL.icon] || 'fa-lightbulb',
+        icon: r[COL.icon] || 'lightbulb',
         description: r[COL.description] || '',
         starred: !!r[COL.starred],
         note: r[COL.note] || ''
@@ -416,18 +404,20 @@ function renderAll() {
 function renderStage() {
     const track = document.getElementById('stageTrack');
     if (!ideas.length) {
-        track.innerHTML = `<div class="slide"><div class="list-empty"><i class="fas fa-inbox" style="font-size:32px;display:block;margin-bottom:10px;"></i>لا توجد أفكار في الجدول</div></div>`;
+        track.innerHTML = `<div class="slide"><div class="list-empty"><i data-lucide="inbox" style="width:32px;height:32px;display:block;margin:0 auto 10px;"></i>لا توجد أفكار في الجدول</div></div>`;
+        renderLucide();
         return;
     }
     track.innerHTML = ideas.map((it, i) => `
         <div class="slide" data-index="${i}">
             <div class="idea-content">
-                <div class="idea-icon"><i class="fas ${escapeHtml(it.icon)}"></i></div>
+                <div class="idea-icon">${iconHtml(it.icon, 60)}</div>
                 <div class="idea-title">${escapeHtml(it.title)}</div>
                 <div class="idea-desc">${escapeHtml(it.description)}</div>
             </div>
         </div>`).join('');
     applyTrackTransform();
+    renderLucide();
 }
 
 function renderDots() {
@@ -462,11 +452,11 @@ function updateActionBar() {
     const starIcon = starBtn.querySelector('i');
     if (it.starred) {
         starBtn.classList.add('star-active');
-        starIcon.className = 'fa-solid fa-star';
+        starIcon.setAttribute('data-lucide', 'star');
         starSpan.textContent = 'إلغاء التمييز';
     } else {
         starBtn.classList.remove('star-active');
-        starIcon.className = 'fa-regular fa-star';
+        starIcon.setAttribute('data-lucide', 'star');
         starSpan.textContent = 'تمييز بنجمة';
     }
 
@@ -476,13 +466,14 @@ function updateActionBar() {
     const hasNote = !!(it.note && it.note.trim());
     if (hasNote) {
         noteBtn.classList.add('note-active');
-        noteIcon.className = 'fa-solid fa-pen-to-square';
+        noteIcon.setAttribute('data-lucide', 'pencil');
         noteSpan.textContent = 'تعديل الملاحظة';
     } else {
         noteBtn.classList.remove('note-active');
-        noteIcon.className = 'fas fa-pen';
+        noteIcon.setAttribute('data-lucide', 'pencil');
         noteSpan.textContent = 'إضافة ملاحظة';
     }
+    renderLucide();
 }
 
 function goNext() { if (currentIndex < ideas.length - 1) { currentIndex++; applyTrackTransform(); renderDots(); renderNav(); updateActionBar(); } }
@@ -511,7 +502,7 @@ async function toggleStarCurrent() {
 }
 
 /* ================================================================
-   الملاحظة (نافذة داخلية)
+   الملاحظة
    ================================================================ */
 function openNoteModal() {
     const it = ideas[currentIndex];
@@ -555,37 +546,37 @@ function closeListPage() { document.getElementById('listPage').classList.remove(
 function renderList() {
     const body = document.getElementById('listBody');
     if (!ideas.length) {
-        body.innerHTML = `<div class="list-empty"><i class="fas fa-inbox" style="font-size:32px;display:block;margin-bottom:10px;"></i>لا توجد أفكار</div>`;
+        body.innerHTML = `<div class="list-empty"><i data-lucide="inbox" style="width:32px;height:32px;display:block;margin:0 auto 10px;"></i>لا توجد أفكار</div>`;
+        renderLucide();
         return;
     }
     body.innerHTML = ideas.map((it, i) => {
         const starCls = it.starred ? 'active' : '';
-        const starIcon = it.starred ? 'fa-solid fa-star' : 'fa-regular fa-star';
         const hasNote = !!(it.note && it.note.trim());
         const noteHtml = hasNote
-            ? `<div class="row-note has"><i class="fas fa-comment"></i> ${escapeHtml(it.note)}</div>`
-            : `<div class="row-note"><i class="far fa-comment"></i> لا توجد ملاحظة</div>`;
+            ? `<div class="row-note has">${iconHtml('message-square', 13)} ${escapeHtml(it.note)}</div>`
+            : `<div class="row-note">${iconHtml('message-square', 13)} لا توجد ملاحظة</div>`;
         return `
         <div class="idea-row" onclick="jumpToIdea(${i})">
-            <div class="row-icon"><i class="fas ${escapeHtml(it.icon)}"></i></div>
+            <div class="row-icon">${iconHtml(it.icon, 22)}</div>
             <div class="row-main">
                 <div class="row-title">${escapeHtml(it.title)}</div>
                 ${noteHtml}
             </div>
-            <div class="row-star ${starCls}"><i class="${starIcon}"></i></div>
+            <div class="row-star ${starCls}">${iconHtml('star', 18)}</div>
         </div>`;
     }).join('');
+    renderLucide();
 }
 function jumpToIdea(i) { closeListPage(); goToIndex(i); }
 
 /* ================================================================
-   Swipe — مع تصحيح اتجاه RTL
+   Swipe
    ================================================================ */
 function initSwipe() {
     const wrap = document.getElementById('stageWrap');
     const track = document.getElementById('stageTrack');
     let startX = 0, startY = 0, dragging = false, lockedAxis = null, currentTranslatePct = 0, startTime = 0;
-
     function getCurrentPct() { return currentIndex * 100; }
     function begin(x, y) { startX = x; startY = y; dragging = true; lockedAxis = null; currentTranslatePct = getCurrentPct(); startTime = Date.now(); track.style.transition = 'none'; }
     function move(x, y) {
@@ -594,8 +585,6 @@ function initSwipe() {
         if (lockedAxis === null) { if (Math.abs(dx) > 8 || Math.abs(dy) > 8) lockedAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; }
         if (lockedAxis !== 'x') return;
         const wrapW = wrap.clientWidth || 1;
-        // تصحيح الاتجاه: السحب لليمين (dx موجب) => زيادة index (الحركة نحو اليسار في الشاشة بسبب RTL)
-        // نستخدم +dx بدلاً من -dx ليكون اتجاه الحركة مطابقاً للإصبع
         const pctDelta = (dx / wrapW) * 100;
         let target = currentTranslatePct + pctDelta;
         const min = 0, max = (ideas.length - 1) * 100;
@@ -618,7 +607,6 @@ function initSwipe() {
         currentIndex = newIndex;
         applyTrackTransform(); renderDots(); renderNav(); updateActionBar();
     }
-
     wrap.addEventListener('touchstart', (e) => { if (e.touches.length === 1) begin(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
     wrap.addEventListener('touchmove', (e) => {
         if (!dragging || e.touches.length !== 1) return;
@@ -668,6 +656,7 @@ async function startApp() {
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
+    renderLucide();
     initSwipe();
     await startApp();
 });
