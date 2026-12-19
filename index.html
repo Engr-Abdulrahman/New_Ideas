@@ -35,6 +35,7 @@
         display: flex; align-items: center; gap: 6px;
     }
     .header-btn:hover { border-color: #fbbf24; color: #fbbf24; }
+    .header-btn svg { width: 16px; height: 16px; stroke-width: 2; }
 
     .app-shell { display: flex; flex-direction: column; height: 100dvh; }
 
@@ -73,7 +74,6 @@
         line-height: 1.9; max-width: 480px;
     }
 
-    /* الأزرار الثابتة فوق شريط التنقل السفلي */
     .action-bar {
         flex-shrink: 0;
         background: #0a0d18;
@@ -146,10 +146,9 @@
     .idea-row .row-star { flex-shrink: 0; color: #3a4256; display: flex; align-items: center; }
     .idea-row .row-star svg { width: 18px; height: 18px; stroke-width: 2; }
     .idea-row .row-star.active { color: #fbbf24; }
-    .idea-row .row-star.active svg { filter: drop-shadow(0 0 6px rgba(251,191,36,0.6)); }
+    .idea-row .row-star.active svg { fill: currentColor; filter: drop-shadow(0 0 6px rgba(251,191,36,0.6)); }
     .list-empty { text-align: center; padding: 50px 20px; color: #64748b; font-weight: 700; }
 
-    /* نافذة الملاحظة الداخلية */
     .note-modal { position: fixed; inset: 0; z-index: 175; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 20px; }
     .note-modal.open { display: flex; }
     .note-modal-card { background: linear-gradient(145deg, #141928, #0a0d18); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 18px; width: 100%; max-width: 380px; box-shadow: 0 10px 40px rgba(0,0,0,0.7); text-align: center; }
@@ -180,7 +179,8 @@
     .error-box svg { width: 36px; height: 36px; color: #f87171; display: block; margin: 0 auto 12px; stroke-width: 2; }
     .error-box .err-title { font-size: 16px; font-weight: 800; color: #f87171; margin-bottom: 8px; }
     .error-box .err-msg { font-size: 12.5px; color: #94a3b8; line-height: 1.7; word-break: break-word; font-family: monospace; direction: ltr; text-align: left; background: #060810; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
-    .error-box button { padding: 10px 22px; border-radius: 8px; border: none; background: linear-gradient(135deg, #fbbf24, #d4a373); color: #060810; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .error-box button { padding: 10px 22px; border-radius: 8px; border: none; background: linear-gradient(135deg, #fbbf24, #d4a373); color: #060810; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .error-box button svg { width: 16px; height: 16px; display: inline; margin: 0; }
 
     @media (max-width: 640px) {
         .idea-icon { width: 100px; height: 100px; }
@@ -215,10 +215,12 @@
     <!-- أزرار ثابتة فوق شريط التنقل -->
     <div class="action-bar" id="actionBar">
         <button class="action-btn" id="starActionBtn" onclick="toggleStarCurrent()">
-            <i data-lucide="star"></i> <span>تمييز بنجمة</span>
+            <span id="starActionIconWrap"><i data-lucide="star"></i></span>
+            <span id="starActionLabel">تمييز بنجمة</span>
         </button>
         <button class="action-btn" id="noteActionBtn" onclick="openNoteModal()">
-            <i data-lucide="pencil"></i> <span>إضافة ملاحظة</span>
+            <span id="noteActionIconWrap"><i data-lucide="pencil"></i></span>
+            <span id="noteActionLabel">إضافة ملاحظة</span>
         </button>
     </div>
 
@@ -286,9 +288,13 @@ function renderLucide() {
         }
     } catch (e) { console.error('lucide', e); }
 }
-function iconHtml(name, size) {
-    const s = size || 24;
-    return `<i data-lucide="${escapeHtml(name)}" style="width:${s}px;height:${s}px;"></i>`;
+
+/* يرسم أيقونة داخل حاوية معيّنة بالكامل (يستخدم data-lucide) */
+function setIconInWrapper(wrapperId, iconName) {
+    const wrap = document.getElementById(wrapperId);
+    if (!wrap) return;
+    wrap.innerHTML = `<i data-lucide="${iconName}"></i>`;
+    renderLucide();
 }
 
 /* ================================================================
@@ -319,7 +325,7 @@ function showErrorOnStage(title, details) {
     track.innerHTML = `
         <div class="slide">
             <div class="error-box">
-                <i data-lucide="triangle-alert" style="width:36px;height:36px;"></i>
+                <i data-lucide="triangle-alert"></i>
                 <div class="err-title">${escapeHtml(title)}</div>
                 <div class="err-msg">${escapeHtml(details || '')}</div>
                 <button onclick="startApp()"><i data-lucide="rotate-cw"></i> إعادة المحاولة</button>
@@ -404,14 +410,14 @@ function renderAll() {
 function renderStage() {
     const track = document.getElementById('stageTrack');
     if (!ideas.length) {
-        track.innerHTML = `<div class="slide"><div class="list-empty"><i data-lucide="inbox" style="width:32px;height:32px;display:block;margin:0 auto 10px;"></i>لا توجد أفكار في الجدول</div></div>`;
+        track.innerHTML = `<div class="slide"><div class="list-empty"><i data-lucide="inbox"></i>لا توجد أفكار في الجدول</div></div>`;
         renderLucide();
         return;
     }
     track.innerHTML = ideas.map((it, i) => `
         <div class="slide" data-index="${i}">
             <div class="idea-content">
-                <div class="idea-icon">${iconHtml(it.icon, 60)}</div>
+                <div class="idea-icon"><i data-lucide="${escapeHtml(it.icon)}"></i></div>
                 <div class="idea-title">${escapeHtml(it.title)}</div>
                 <div class="idea-desc">${escapeHtml(it.description)}</div>
             </div>
@@ -438,6 +444,7 @@ function applyTrackTransform() {
     document.getElementById('stageTrack').style.transform = `translateX(${currentIndex * 100}%)`;
 }
 
+/* تحديث شريط الأزرار — الطريقة الآمنة: إعادة كتابة الحاوية كاملة */
 function updateActionBar() {
     const bar = document.getElementById('actionBar');
     const starBtn = document.getElementById('starActionBtn');
@@ -448,32 +455,37 @@ function updateActionBar() {
     if (!it) return;
 
     // نجمة
-    const starSpan = starBtn.querySelector('span');
-    const starIcon = starBtn.querySelector('i');
+    const starLabel = document.getElementById('starActionLabel');
+    const hasNote = !!(it.note && it.note.trim());
+
     if (it.starred) {
         starBtn.classList.add('star-active');
-        starIcon.setAttribute('data-lucide', 'star');
-        starSpan.textContent = 'إلغاء التمييز';
+        starLabel.textContent = 'إلغاء التمييز';
     } else {
         starBtn.classList.remove('star-active');
-        starIcon.setAttribute('data-lucide', 'star');
-        starSpan.textContent = 'تمييز بنجمة';
+        starLabel.textContent = 'تمييز بنجمة';
+    }
+    // إعادة رسم أيقونة النجمة (ممتلئة/فارغة)
+    setIconInWrapper('starActionIconWrap', 'star');
+    // جعل النجمة ممتلئة عند التمييز
+    const starWrap = document.getElementById('starActionIconWrap');
+    if (starWrap) {
+        const svg = starWrap.querySelector('svg');
+        if (svg) {
+            if (it.starred) svg.style.fill = 'currentColor';
+            else svg.style.fill = 'none';
+        }
     }
 
     // ملاحظة
-    const noteSpan = noteBtn.querySelector('span');
-    const noteIcon = noteBtn.querySelector('i');
-    const hasNote = !!(it.note && it.note.trim());
+    const noteLabel = document.getElementById('noteActionLabel');
     if (hasNote) {
         noteBtn.classList.add('note-active');
-        noteIcon.setAttribute('data-lucide', 'pencil');
-        noteSpan.textContent = 'تعديل الملاحظة';
+        noteLabel.textContent = 'تعديل الملاحظة';
     } else {
         noteBtn.classList.remove('note-active');
-        noteIcon.setAttribute('data-lucide', 'pencil');
-        noteSpan.textContent = 'إضافة ملاحظة';
+        noteLabel.textContent = 'إضافة ملاحظة';
     }
-    renderLucide();
 }
 
 function goNext() { if (currentIndex < ideas.length - 1) { currentIndex++; applyTrackTransform(); renderDots(); renderNav(); updateActionBar(); } }
@@ -546,7 +558,7 @@ function closeListPage() { document.getElementById('listPage').classList.remove(
 function renderList() {
     const body = document.getElementById('listBody');
     if (!ideas.length) {
-        body.innerHTML = `<div class="list-empty"><i data-lucide="inbox" style="width:32px;height:32px;display:block;margin:0 auto 10px;"></i>لا توجد أفكار</div>`;
+        body.innerHTML = `<div class="list-empty"><i data-lucide="inbox"></i>لا توجد أفكار</div>`;
         renderLucide();
         return;
     }
@@ -554,16 +566,16 @@ function renderList() {
         const starCls = it.starred ? 'active' : '';
         const hasNote = !!(it.note && it.note.trim());
         const noteHtml = hasNote
-            ? `<div class="row-note has">${iconHtml('message-square', 13)} ${escapeHtml(it.note)}</div>`
-            : `<div class="row-note">${iconHtml('message-square', 13)} لا توجد ملاحظة</div>`;
+            ? `<div class="row-note has"><i data-lucide="message-square"></i> ${escapeHtml(it.note)}</div>`
+            : `<div class="row-note"><i data-lucide="message-square"></i> لا توجد ملاحظة</div>`;
         return `
         <div class="idea-row" onclick="jumpToIdea(${i})">
-            <div class="row-icon">${iconHtml(it.icon, 22)}</div>
+            <div class="row-icon"><i data-lucide="${escapeHtml(it.icon)}"></i></div>
             <div class="row-main">
                 <div class="row-title">${escapeHtml(it.title)}</div>
                 ${noteHtml}
             </div>
-            <div class="row-star ${starCls}">${iconHtml('star', 18)}</div>
+            <div class="row-star ${starCls}"><i data-lucide="star"></i></div>
         </div>`;
     }).join('');
     renderLucide();
